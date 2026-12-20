@@ -1,8 +1,13 @@
 
+from pathlib import Path
+
 from sqlalchemy import create_engine, URL
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 from app.config import settings
+
+# TiDB SSL certificate
+CA_CERT_PATH = Path(__file__).resolve().parents[1] / "certs" / "ca.pem"
 
 DATABASE_URL = URL.create(
     drivername="mysql+pymysql",
@@ -16,7 +21,12 @@ DATABASE_URL = URL.create(
 engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True,
-    echo=False
+    echo=False,
+    connect_args={
+        "ssl": {
+            "ca": str(CA_CERT_PATH)
+        }
+    }
 )
 
 SessionLocal = sessionmaker(
