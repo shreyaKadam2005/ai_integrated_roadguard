@@ -1,0 +1,17 @@
+
+# Python environment
+backend/Include/
+backend/Lib/
+backend/Scripts/
+backend/pyvenv.cfg
+
+# Environment variables
+backend/.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Uploaded evidence
+backend/uploads/*
+!backend/uploads/.gitkeep
