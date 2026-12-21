@@ -7,7 +7,13 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 from app.config import settings
 
 # TiDB SSL certificate
-CA_CERT_PATH = Path(__file__).resolve().parents[1] / "certs" / "ca.pem"
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+CA_CERT_PATH = BACKEND_DIR / "certs" / "ca.pem"
+
+if not CA_CERT_PATH.exists():
+    raise FileNotFoundError(
+        f"TiDB CA certificate not found: {CA_CERT_PATH}"
+    )
 
 DATABASE_URL = URL.create(
     drivername="mysql+pymysql",
